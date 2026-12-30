@@ -1614,7 +1614,7 @@
       "id": "student_grades.list_grades",
       "service": "StudentGrades",
       "method_name": "ListGrades",
-      "summary": "List current student grade records for one school.",
+      "summary": "Deprecated: undocumented GET on the student grade update path; use student_grades.update_grades.",
       "http_method": "GET",
       "path_template": "/api/v5/schools/{SchoolCode}/Grades",
       "api_version": "v5",

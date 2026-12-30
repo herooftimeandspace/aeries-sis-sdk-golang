@@ -2340,6 +2340,8 @@ func (s *StudentGradesService) ListGrades(ctx context.Context, req SchoolLookupR
 
 ListGrades returns current student grade records for one school.
 
+Deprecated: Aeries documents this path only as POST /api/v5/schools/\{SchoolCode\}/grades, which UpdateGrades sends. This GET is no longer documented and may be removed in a future release.
+
 <a name="StudentGradesService.ListGraduationRequirements"></a>
 ### func \(\*StudentGradesService\) ListGraduationRequirements
 

@@ -50,7 +50,7 @@ attendance.list_history_absence_codes SchoolLookupRequest | returns the absence 
 attendance.list_history_absence_codes_by_year SchoolStringLookupRequest | returns the attendance history absence code catalog for one academic year.
 student_grades.list_gpa SchoolStudentLookupRequest | returns GPA rows for one student or many students.
 student_grades.update_grades SchoolPayloadRequest body=Values | sends the bulk student grade update payload documented by Aeries.
-student_grades.list_grades SchoolLookupRequest | returns current student grade records for one school.
+student_grades.list_grades SchoolLookupRequest | returns current student grade records for one school. | Deprecated: Aeries documents this path only as POST /api/v5/schools/{SchoolCode}/grades, which UpdateGrades sends. This GET is no longer documented and may be removed in a future release.
 student_grades.list_report_cards SchoolStudentLookupRequest | returns report card rows for one student or many students.
 student_grades.list_report_card_marking_periods SchoolLookupRequest | returns the marking period definitions used by report cards.
 student_grades.list_graduation_requirements SchoolLookupRequest | returns the graduation requirement catalog for one school.
