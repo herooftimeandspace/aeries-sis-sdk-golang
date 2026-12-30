@@ -5,7 +5,7 @@ The Go and Python SDKs describe the same Aeries API, but their committed snapsho
 ## Snapshots compared
 
 - Go snapshot: `internal/contract/source/endpoints.json`, schema version `2026-02-09.aeries-public-api`.
-- Python snapshot: `src/aeries_sis_sdk/generated/contract_snapshot.json` at Python commit `e46f6d7` (herooftimeandspace/aeries-sis-sdk-python#6), regenerated from the upstream capture dated `2026-12-30`. The ledger was first written against Python commit `7dc1ab3` (capture dated `2026-03-20`).
+- Python snapshot: `src/aeries_sis_sdk/generated/contract_snapshot.json` at Python commit `eb1fcfb` (herooftimeandspace/aeries-sis-sdk-python#7, on top of #6), regenerated from the upstream capture dated `2026-12-30`. The ledger was first written against Python commit `7dc1ab3` (capture dated `2026-03-20`).
 - Comparison command: `make parity-check PYTHON_CONTRACT_SNAPSHOT=/absolute/path/to/contract_snapshot.json`.
 
 The comparison reads only committed JSON snapshots. It does not fetch the Aeries website, inspect generated language wrappers, or modify the Python repository. `internal/contract/parity_disputes.json` is the machine-readable companion to this page. The command fails if either snapshot gains an operation or a difference that the ledger does not explain.
@@ -39,7 +39,7 @@ The following differences are recorded but do not change existing Go behavior in
 | Course change feed | `GET /api/v2/CourseDataChanges/{Year}/{Month}/{Day}/{Hour}/{Minute}` | `GET /api/v5/CourseDataChanges/{year}/{month}/{day}/{hour}/{minute}` | API version and placeholder casing differ. Preserve Go. |
 | Other change feeds | Go uses exported-field casing such as `{Year}` and `{AcademicYear}` | Python uses source spelling such as `{year}` | Attendance-history-by-year, student-data, section-data, and section-roster change feeds differ only in placeholder spelling. Expanded URLs are equivalent, but the ledger retains each pair so generator field mapping drift is visible. |
 | Valid marks | `/api/v5/schools/{SchoolCode}/Transcript/validmarks` | `/api/v5/schools/{SchoolCode}/validmarks` | The Python capture omits the `Transcript` segment. Preserve Go. |
-| Alert send | `POST /api/v5/SendAlert/{AlertName}` | `POST /api/v5/SendAlert` (`alerts.create_alerts`) | The December capture documents no `{AlertName}` path segment. Preserve Go pending upstream confirmation; changing the path could break installations that follow the older article. |
+| Alert send | `POST /api/v5/SendAlert/{AlertName}` | `POST /api/v5/SendAlert` | The current article (modified 2026-12-22) documents no `{AlertName}` path segment and sends the alert, including its type, in the JSON body. Preserve Go pending upstream confirmation; changing the path could break installations that follow the older article. |
 | Staff by HR ID | `{HRID}` | `{hrid}` | Placeholder spelling only; expanded URLs are equivalent. |
 
 Placeholder names are compared case-sensitively in the report even though casing does not change an expanded URL. This catches generator drift such as `{Year}` becoming `{year}` and keeps request-field mappings reviewable.

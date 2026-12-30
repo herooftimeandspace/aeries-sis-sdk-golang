@@ -17,7 +17,7 @@
     {"go_id": "gradebook.list_students", "python_id": "gradebook.get_gradebook_student_information_student_id", "differences": ["api_version"]},
     {"go_id": "gradebook.update_assignment", "python_id": "gradebook.update_updating_assignment_information", "differences": ["api_version", "verb"]},
     {"go_id": "gradebook.update_assignment_by_unique_id", "python_id": "gradebook.update_updating_assignment_information_assignments_unique_id", "differences": ["api_version", "verb"]},
-    {"go_id": "alerts.send", "python_id": "alerts.create_alerts", "differences": ["path", "placeholder_casing"]},
+    {"go_id": "alerts.send", "python_id": "alerts.send", "differences": ["path", "placeholder_casing"]},
     {"go_id": "preenroll.trigger", "python_id": "pre_enrollment.pre_enroll_student", "differences": ["path", "verb"]},
     {"go_id": "scheduling.list_course_data_changes", "python_id": "scheduling.get_course_data_changes", "differences": ["api_version", "placeholder_casing"]},
     {"go_id": "scheduling.list_section_roster_data_changes", "python_id": "scheduling.get_section_class_roster_data_changes", "differences": ["placeholder_casing"]},
