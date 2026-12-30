@@ -555,3 +555,40 @@ func TestRenderMethodKeepsFiltersAlongsideQueryParameters(t *testing.T) {
 		t.Fatalf("filter-free operation should start from an empty map:\n%s", withoutFilters)
 	}
 }
+
+// TestLoadSpecsReadsDeprecationNotes verifies the optional third column that marks a public method deprecated.
+func TestLoadSpecsReadsDeprecationNotes(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "specs.txt")
+	text := "one Request | returns one.\ntwo Request | returns two. | Deprecated: use One instead.\n"
+	if err := os.WriteFile(path, []byte(text), 0o644); err != nil {
+		t.Fatalf("write fixture: %v", err)
+	}
+	specs, err := loadSpecs(path)
+	if err != nil {
+		t.Fatalf("loadSpecs: %v", err)
+	}
+	if specs[0].Deprecated != "" || specs[1].Comment != "returns two." || specs[1].Deprecated != "use One instead." {
+		t.Fatalf("specs = %+v", specs)
+	}
+	for _, bad := range []string{"two Request | returns two. | use One instead.\n", "two Request | returns two. | Deprecated:\n"} {
+		if err := os.WriteFile(path, []byte(bad), 0o644); err != nil {
+			t.Fatalf("write fixture: %v", err)
+		}
+		if _, err := loadSpecs(path); err == nil || !strings.Contains(err.Error(), "Deprecated:") {
+			t.Fatalf("loadSpecs(%q) error = %v, want a Deprecated: diagnostic", bad, err)
+		}
+	}
+}
+
+// TestRenderMethodWritesTheDeprecationParagraph verifies that Go tooling sees a deprecated wrapper as deprecated.
+func TestRenderMethodWritesTheDeprecationParagraph(t *testing.T) {
+	operation := endpoint{ID: "sample.list", MethodName: "List", HTTPMethod: "GET", ResponseShape: "list"}
+	spec := requestSpec{Request: "SampleRequest", Comment: "returns samples.", Deprecated: "use Update instead."}
+	rendered, err := renderMethod("SampleService", operation, spec, map[string]fieldInfo{})
+	if err != nil {
+		t.Fatalf("renderMethod: %v", err)
+	}
+	if !strings.Contains(rendered, "// List returns samples.\n//\n// Deprecated: use Update instead.\nfunc ") {
+		t.Fatalf("missing deprecation paragraph:\n%s", rendered)
+	}
+}

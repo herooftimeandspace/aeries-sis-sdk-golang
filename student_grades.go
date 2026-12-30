@@ -37,6 +37,8 @@ func (s *StudentGradesService) UpdateGrades(ctx context.Context, req SchoolPaylo
 }
 
 // ListGrades returns current student grade records for one school.
+//
+// Deprecated: Aeries documents this path only as POST /api/v5/schools/{SchoolCode}/grades, which UpdateGrades sends. This GET is no longer documented and may be removed in a future release.
 func (s *StudentGradesService) ListGrades(ctx context.Context, req SchoolLookupRequest) ([]JSONDocument, error) {
 	return s.client.doDocuments(ctx, "student_grades.list_grades", RequestOptions{
 		PathParams: map[string]string{

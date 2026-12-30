@@ -40,6 +40,8 @@ type requestSpec struct {
 	Request string
 	Body    string
 	Comment string
+	// Deprecated is the optional note rendered as Go's standard "Deprecated:" paragraph.
+	Deprecated string
 }
 
 // fieldInfo records only the type distinction the generator needs when converting request values to strings.
@@ -214,12 +216,12 @@ func loadSpecs(path string) ([]requestSpec, error) {
 		if text == "" || strings.HasPrefix(text, "#") {
 			continue
 		}
-		columns := strings.SplitN(text, "|", 2)
+		columns := strings.SplitN(text, "|", 3)
 		parts := strings.Fields(columns[0])
 		if len(parts) < 2 || len(parts) > 3 {
 			return nil, fmt.Errorf("wrapper metadata line %d must contain operation id, request type, and optional body field", line)
 		}
-		if len(columns) != 2 || strings.TrimSpace(columns[1]) == "" {
+		if len(columns) < 2 || strings.TrimSpace(columns[1]) == "" {
 			return nil, fmt.Errorf("wrapper metadata line %d must contain a public method comment", line)
 		}
 		if seen[parts[0]] {
@@ -233,7 +235,15 @@ func loadSpecs(path string) ([]requestSpec, error) {
 				return nil, fmt.Errorf("wrapper metadata line %d has invalid body field %q", line, parts[2])
 			}
 		}
-		specs = append(specs, requestSpec{ID: parts[0], Request: parts[1], Body: body, Comment: strings.TrimSpace(columns[1])})
+		deprecated := ""
+		if len(columns) == 3 {
+			note, ok := strings.CutPrefix(strings.TrimSpace(columns[2]), "Deprecated:")
+			deprecated = strings.TrimSpace(note)
+			if !ok || deprecated == "" {
+				return nil, fmt.Errorf("wrapper metadata line %d third column must be \"Deprecated: <note>\"", line)
+			}
+		}
+		specs = append(specs, requestSpec{ID: parts[0], Request: parts[1], Body: body, Comment: strings.TrimSpace(columns[1]), Deprecated: deprecated})
 	}
 	if err := scanner.Err(); err != nil {
 		return nil, fmt.Errorf("scan wrapper metadata: %w", err)
@@ -343,6 +353,9 @@ func renderService(service string, operations []endpoint, specs map[string]reque
 func renderMethod(serviceType string, operation endpoint, spec requestSpec, fields map[string]fieldInfo) (string, error) {
 	var out strings.Builder
 	fmt.Fprintf(&out, "\n// %s %s\n", operation.MethodName, spec.Comment)
+	if spec.Deprecated != "" {
+		fmt.Fprintf(&out, "//\n// Deprecated: %s\n", spec.Deprecated)
+	}
 	returnType, helper, err := responseBinding(operation)
 	if err != nil {
 		return "", err

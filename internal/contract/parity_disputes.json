@@ -14,41 +14,29 @@
     {"go_id": "gradebook.list_by_staff", "python_id": "gradebook.get_gradebook_information", "differences": ["api_version"]},
     {"go_id": "gradebook.get", "python_id": "gradebook.get_gradebook_information_gradebooks_gradebook_number", "differences": ["api_version"]},
     {"go_id": "gradebook.list_by_section", "python_id": "gradebook.get_gradebook_information_schools_school_code_sections_section_number_gradebooks", "differences": ["api_version"]},
-    {"go_id": "gradebook.list_students", "python_id": "gradebook.get_gradebook_student_information", "differences": ["api_version"]},
+    {"go_id": "gradebook.list_students", "python_id": "gradebook.get_gradebook_student_information_student_id", "differences": ["api_version"]},
     {"go_id": "gradebook.update_assignment", "python_id": "gradebook.update_updating_assignment_information", "differences": ["api_version", "verb"]},
     {"go_id": "gradebook.update_assignment_by_unique_id", "python_id": "gradebook.update_updating_assignment_information_assignments_unique_id", "differences": ["api_version", "verb"]},
-    {"go_id": "preenroll.trigger_inactive", "python_id": "pre_enrollment.pre_enroll_inactive_student", "differences": ["side_effect"]},
+    {"go_id": "alerts.send", "python_id": "alerts.create_alerts", "differences": ["path", "placeholder_casing"]},
     {"go_id": "preenroll.trigger", "python_id": "pre_enrollment.pre_enroll_student", "differences": ["path", "verb"]},
     {"go_id": "scheduling.list_course_data_changes", "python_id": "scheduling.get_course_data_changes", "differences": ["api_version", "placeholder_casing"]},
     {"go_id": "scheduling.list_section_roster_data_changes", "python_id": "scheduling.get_section_class_roster_data_changes", "differences": ["placeholder_casing"]},
     {"go_id": "scheduling.list_section_data_changes", "python_id": "scheduling.get_section_data_changes_from_master_schedule", "differences": ["placeholder_casing"]},
+    {"go_id": "staff.get_by_hrid", "python_id": "staff.get_staff_information_hrid_hrid", "differences": ["placeholder_casing"]},
     {"go_id": "student_grades.list_valid_marks", "python_id": "grades.get_valid_marks", "differences": ["path"]},
-    {"go_id": "students.list_data_changes", "python_id": "students.get_student_data_changes", "differences": ["placeholder_casing"]},
-    {"go_id": "students.update_test_scores", "python_id": "students.get_update_test_scores", "differences": ["side_effect", "verb"]}
+    {"go_id": "students.list_data_changes", "python_id": "students.get_student_data_changes", "differences": ["placeholder_casing"]}
   ],
   "go_only": [
-    "alerts.send",
-    "scheduling.create_alternate_course_request",
-    "scheduling.create_student_course_request",
-    "scheduling.delete_alternate_course_request",
-    "scheduling.delete_section",
-    "scheduling.delete_student_course_request",
-    "scheduling.list_alternate_course_requests",
-    "scheduling.list_course_requests",
-    "scheduling.list_student_class_schedule",
-    "scheduling.list_student_course_requests",
-    "scheduling.update_alternate_course_request",
-    "scheduling.update_section",
-    "scheduling.update_student_course_request",
-    "staff.get_by_hrid",
-    "staff.list_data_changes",
-    "staff.list_teacher_bridge",
-    "staff.list_teachers",
-    "student_grades.update_grades",
-    "students.delete_contact",
-    "students.list_available_tests",
-    "students.update_contact",
-    "students.update_school_supplemental"
+    "student_grades.list_grades"
   ],
-  "python_only": []
+  "python_only": [
+    "gradebook.get_gradebook_student_information",
+    "grades.create_standards_based_valid_marks_and_grades_standardsbasedgrades",
+    "grades.get_standards_based_valid_marks_and_grades",
+    "grades.get_standards_based_valid_marks_and_grades_standardsbasedgrades",
+    "pre_enrollment.pre_enroll_student_to_a_chosen_school",
+    "scheduling.create_section_from_scheduling_master_schedule_v4_schools_school_code_scheduling_sections",
+    "students.create_student_information_update_schools_school_code_update_student_student_id",
+    "students.get_medical_insurance_information"
+  ]
 }
